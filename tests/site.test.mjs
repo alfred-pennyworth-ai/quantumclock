@@ -24,7 +24,7 @@ test("public output supports root/subpath hosting and includes analytics on ever
     "https://example.org/quantumclock/",
   ]) {
     execFileSync(process.execPath, ["scripts/build-site.mjs", outputDir], {
-      env: { ...process.env, SITE_URL: base },
+      env: { ...process.env, SITE_URL: base, PROD_URL: base },
     });
     for (const file of await files(outputDir)) {
       if (!/\.(html|js|css|json|xml)$/.test(file)) continue;

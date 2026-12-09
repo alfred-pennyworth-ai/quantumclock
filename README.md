@@ -29,7 +29,25 @@ Tune source constants, request limits, sampling cadence and validation in script
 
 ## Hosting and analytics
 
-`node scripts/build-site.mjs` assembles `_site/`, replacing `%%SITE_URL%%` in HTML metadata. With SITE_URL unset it uses the default Pages URL. To move to a custom domain, set the repository Actions variable `SITE_URL` to the full base URL (for example `https://example.org/`), configure the Pages custom domain and DNS, and add a `CNAME` file containing the domain; the build copies it. Assets, pages and data use relative URLs for root and subpath hosting. Preview the assembled output, not the HTML templates.
+`node scripts/build-site.mjs` assembles `_site/` from the HTML templates and reads the existing data snapshots. Assets, pages and data use relative URLs for root and subpath hosting. Preview the assembled output, not the HTML templates.
+
+## Deployments
+
+The source repository publishes the [preview](https://alfred-pennyworth-ai.github.io/quantumclock/): feedback enabled, robots noindex, canonical links to [production](https://alfred-pennyworth-ai.github.io/quantumclock-prod/). Production is indexable, self-canonical, and contains no feedback assets. The 404 page is always noindex with no canonical.
+
+The existing refresh, validation and snapshot persistence workflow builds both outputs, deploys preview, then publishes production into `site/` in `alfred-pennyworth-ai/quantumclock-prod`. Configure the source repository secret `PROD_DEPLOY_KEY` with write access to that repository. The production Pages workflow is maintained in `deploy/prod-pages.yml` and copied during publication; the production repository README is preserved.
+
+Optional Actions variables `SITE_URL` (preview) and `PROD_SITE_URL` (production) override the default Pages URLs. For a production custom domain, set `PROD_SITE_URL`, configure Pages and DNS; the build generates CNAME from that host only for production. Preview never copies a source CNAME.
+
+Local builds (Node 22, no data refresh):
+
+```sh
+DEPLOY_ENV=preview FEEDBACK=1 SITE_URL=https://alfred-pennyworth-ai.github.io/quantumclock/ node scripts/build-site.mjs /tmp/quantumclock-preview
+DEPLOY_ENV=prod FEEDBACK=0 SITE_URL=https://alfred-pennyworth-ai.github.io/quantumclock-prod/ node scripts/build-site.mjs /tmp/quantumclock-prod
+```
+
+`DEPLOY_ENV` defaults to `preview`; `FEEDBACK` defaults to 1 for preview and 0 for prod. `PROD_URL` overrides the preview canonical destination. URLs must be HTTP(S) bases without credentials, query or fragment; trailing slashes are normalized. `GITHUB_SHA`, when set, supplies a 12-character build marker. Analytics registers the build environment alongside the site name.
+
 
 Every page includes the official [PostHog web loader](https://posthog.com/docs/libraries/js) through `assets/analytics.js`. We use PostHog for anonymous usage analytics, including automatic interactions and pageviews, with identified-only person profiles. Its client project key is public. Blocking analytics does not affect the dashboard.
 

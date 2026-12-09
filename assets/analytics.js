@@ -67,7 +67,7 @@ try {
     capture_pageview: true,
     person_profiles: "identified_only",
   });
-  posthog.register({ site: "quantumclock" });
+  posthog.register({ site: "quantumclock", env: "%%DEPLOY_ENV%%" });
 } catch {
   // Analytics is optional; browser privacy settings must not break the site.
 }
