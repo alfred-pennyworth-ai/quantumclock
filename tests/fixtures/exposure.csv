@@ -1,0 +1,7 @@
+date,circulating_supply_btc,p2pk_exposed_btc,p2tr_exposed_btc,p2pkh_exposed_btc,p2sh_exposed_btc,p2wpkh_exposed_btc,p2wsh_exposed_btc,exposed_total_btc,structural_btc,operational_btc,exposed_share_pct,p2pk_exposed_addresses,p2tr_exposed_addresses,p2pkh_exposed_addresses,p2sh_exposed_addresses,p2wpkh_exposed_addresses,p2wsh_exposed_addresses
+2023-01-01,1000,500,10,20,0,0,0,530,510,20,53,10,1,2,0,0,0
+2023-10-03,1000,300,20,30,0,0,0,350,320,30,35,9,2,3,0,0,0
+2023-12-02,1000,250,20,30,0,0,0,300,270,30,30,8,2,3,0,0,0
+2023-12-25,1000,240,20,30,0,0,0,290,260,30,29,8,2,3,0,0,0
+2023-12-31,1000,235,20,30,0,0,0,285,255,30,28.5,8,2,3,0,0,0
+2024-01-01,1000,230,20,30,0,0,0,280,250,30,28,8,2,3,0,0,0

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quantumclock — Bitcoin public-key exposure</title>
+    <meta
+      name="description"
+      content="Bitcoin held behind visible public keys, with measured balance changes and transparent sources."
+    />
+    <meta property="og:title" content="Quantumclock" />
+    <meta
+      property="og:description"
+      content="Bitcoin public-key exposure and migration, measured with care."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%%SITE_URL%%" />
+    <meta property="og:site_name" content="Quantumclock" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Quantumclock" />
+    <meta
+      name="twitter:description"
+      content="Bitcoin public-key exposure and migration, measured with care."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script type="module" src="assets/app.js"></script>
+    <script src="assets/analytics.js"></script>
+    <link rel="canonical" href="%%SITE_URL%%" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">◷ Quantumclock</a>
+      <nav aria-label="Main">
+        <a href="methodology.html">Methodology & sources ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Bitcoin / Public-key exposure</p>
+        <h1 id="headline">Exposure data unavailable</h1>
+        <p class="lede">
+          A record of bitcoin held behind public keys already visible on-chain,
+          and how those balances change.
+        </p>
+        <p class="notice">
+          No quantum computer can break these keys today. Exposure describes a
+          potential future risk, not a current exploit.
+        </p>
+        <p id="chain" class="muted">Chain and price context unavailable.</p>
+      </section>
+      <div id="dashboard" hidden>
+        <section class="split" aria-label="Exposure categories">
+          <article>
+            <p class="eyebrow">Exposed by design</p>
+            <h2 id="structural"></h2>
+            <p>P2PK + Taproot outputs</p>
+          </article>
+          <article>
+            <p class="eyebrow">Exposed by spending</p>
+            <h2 id="operational"></h2>
+            <p>Spent-from addresses that still hold coins</p>
+          </article>
+        </section>
+        <section>
+          <p class="eyebrow">The original public keys</p>
+          <h2 id="p2pk"></h2>
+          <p id="keys"></p>
+          <p id="usd" class="muted"></p>
+        </section>
+        <section>
+          <div class="section-title">
+            <h2>Migration clock</h2>
+            <span>Net P2PK balance changes</span>
+          </div>
+          <div id="clocks" class="cards"></div>
+          <p id="extrapolation" class="notice"></p>
+          <p class="muted">
+            Net balance changes are not a count of coins moved to
+            quantum-resistant custody. Taproot and operational balances can grow
+            as new outputs are created.
+          </p>
+        </section>
+        <section>
+          <div class="section-title">
+            <h2>Exposure over time</h2>
+            <div id="ranges" role="group" aria-label="Chart time range">
+              <button type="button" data-range="all" aria-pressed="true">
+                All</button
+              ><button type="button" data-range="1826" aria-pressed="false">
+                5y</button
+              ><button type="button" data-range="365" aria-pressed="false">
+                1y</button
+              ><button type="button" data-range="90" aria-pressed="false">
+                90d
+              </button>
+            </div>
+          </div>
+          <p class="legend">
+            <span>P2PK</span><span>Taproot</span><span>Operational</span>
+          </p>
+          <div id="chart"><p>Chart data unavailable.</p></div>
+          <p class="muted">
+            BTC balances · weekly samples plus latest observation ·
+            <span id="chart-dates"></span>
+          </p>
+        </section>
+        <section>
+          <h2>By script type</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>
+                Non-overlapping exposed balances
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Type</th>
+                  <th scope="col">BTC</th>
+                  <th scope="col">Supply</th>
+                  <th scope="col">Addresses / keys</th>
+                  <th scope="col">12-month Δ BTC</th>
+                </tr>
+              </thead>
+              <tbody id="types"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <section id="sources">
+        <h2>Sources & attribution</h2>
+        <p>
+          <a href="https://bitcoinyears.com/quantum/"
+            >Bitcoin Years, from Bitview data</a
+          >
+          ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+          <a href="https://doi.org/10.5281/zenodo.24952817">Dataset DOI</a>.
+        </p>
+        <p id="provenance">Exposure source fetch date unavailable.</p>
+        <p>
+          <a href="https://mempool.space/">mempool.space</a> supplies chain
+          height and fiat price context.
+          <a href="methodology.html"
+            >Read the methodology, limitations and independent cross-checks.</a
+          >
+        </p>
+      </section>
+      <p>We use PostHog for anonymous usage analytics.</p>
+    </main>
+    <footer>Quantumclock · Public data, explicit limits.</footer>
+  </body>
+</html>
