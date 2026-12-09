@@ -5,14 +5,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Page not found — Quantumclock</title>
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/ds.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/ds.js"></script>
+    <script defer src="assets/site-ui.js"></script>
     <script src="assets/analytics.js"></script>
   </head>
   <body>
-    <main>
-      <h1>Page not found</h1>
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">Exposure snapshot: <span id="data-freshness">Unavailable</span> · <a href="methodology.html">Sources & methodology</a></div>
+<header class="ds-header"><div class="ds-container"><a class="brand" href="index.html">◷ Quantumclock</a><nav aria-label="Main"><a href="index.html">Dashboard</a><a href="p2pk.html">P2PK rotation</a><a href="methodology.html">Methodology & sources ↗</a></nav></div></header>
+    <main id="main" class="ds-container">
+      <section class="ds-hero intro"><h1>Page not found</h1><div class="hero-stats"><span class="ds-pill-stat">Visible-key balance <strong data-summary="total_btc">Unavailable</strong></span><span class="ds-pill-stat">P2PK balance <strong data-summary="p2pk">Unavailable</strong></span></div></section>
       <p><a href="index.html">Return to dashboard</a></p>
       <p>We use PostHog for anonymous usage analytics.</p>
     </main>
+  <footer class="ds-footer">Quantumclock · <a href="methodology.html">Sources & attribution</a> · Bitcoin Years / Bitview (CC BY 4.0) · mempool.space</footer>
   </body>
 </html>

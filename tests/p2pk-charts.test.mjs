@@ -13,9 +13,10 @@ const fixture = {
   window_history: [[1, day, 3e8, 1, 1]],
 };
 test('balance axis zooms, pads, rounds and has a finite flat-series floor', () => {
-  for (const values of [[400000, 400000], [3500000, 3500000], [1700000, 1700000.5], [1700000, 1719000], [1700000, 1700000], [0, 0], [-10, 10]]) {
+  for (const values of [[400000, 400000], [3500000, 3500000], [1700000, 1700000.5], [1700000, 1719000], [1700000, 1700000], [0, 0], [0, 10]]) {
     const a = balanceAxis(values);
-    assert.ok(a.min < Math.min(...values)); assert.ok(a.max > Math.max(...values));
+    assert.ok(a.min >= 0);
+    assert.ok(a.min === 0 || a.min < Math.min(...values)); assert.ok(a.max > Math.max(...values));
     assert.ok(a.ticks.length >= 4 && a.ticks.length <= 6);
     assert.ok(Number.isFinite(a.max - a.min));
     const step = a.ticks[1] - a.ticks[0];
@@ -182,4 +183,11 @@ test('tick labels preserve step precision on gross and balance axes', () => {
     assert.equal(new Set(labels).size, axis.ticks.length);
     labels.forEach((label, i) => assert.ok(Math.abs(Number(label.replaceAll(',', '')) - axis.ticks[i]) < 1e-8));
   }
+});
+
+test('all-history balance padding never produces negative ticks', () => {
+  const axis = balanceAxis([0, 50, 2000000]);
+  assert.equal(axis.min, 0);
+  assert.ok(axis.ticks.every(tick => tick >= 0));
+  assert.ok(axis.max >= 2000000);
 });

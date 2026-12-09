@@ -90,13 +90,13 @@ export function balanceAxis(values) {
   const raw = (high - low + span * 0.2) / 4;
   const magnitude = 10 ** Math.floor(Math.log10(raw));
   const candidates = [0.5, 1, 2, 2.5, 5, 10].map(n => n * magnitude).map(step => {
-    const min = Math.floor((low - span * 0.1) / step) * step;
+    const min = Math.max(0, Math.floor((low - span * 0.1) / step) * step);
     const max = Math.ceil((high + span * 0.1) / step) * step;
     return { min, max, step, count: Math.round((max - min) / step) + 1 };
   });
   const chosen = candidates.filter(a => a.count >= 4 && a.count <= 6).sort((a, b) => Math.abs(a.count - 5) - Math.abs(b.count - 5))[0];
   if (!chosen) {
-    const min = low - span * 0.1, max = high + span * 0.1;
+    const min = Math.max(0, low - span * 0.1), max = high + span * 0.1;
     return { min, max, ticks: Array.from({ length: 5 }, (_, i) => min + i * (max - min) / 4) };
   }
   const { min, max, step, count } = chosen;

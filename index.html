@@ -22,60 +22,61 @@
       name="twitter:description"
       content="Bitcoin public-key exposure and migration, measured with care."
     />
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/ds.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/ds.js"></script>
+    <script defer src="assets/site-ui.js"></script>
     <script type="module" src="assets/app.js"></script>
     <script src="assets/analytics.js"></script>
     <link rel="canonical" href="%%SITE_URL%%" />
   </head>
   <body>
-    <header>
-      <a class="brand" href="index.html">◷ Quantumclock</a>
-      <nav aria-label="Main">
-        <a href="p2pk.html">P2PK rotation</a>
-        <a href="methodology.html">Methodology & sources ↗</a>
-      </nav>
-    </header>
-    <main>
-      <section class="intro">
-        <p class="eyebrow">Bitcoin / Public-key exposure</p>
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">Exposure snapshot: <span id="data-freshness">Unavailable</span> · <a href="methodology.html">Sources & methodology</a></div>
+    <header class="ds-header"><div class="ds-container"><a class="brand" href="index.html">◷ Quantumclock</a><nav aria-label="Main"><a href="index.html" aria-current="page">Dashboard</a><a href="p2pk.html">P2PK rotation</a><a href="methodology.html">Methodology & sources ↗</a></nav></div></header>
+    <main id="main" class="ds-container">
+      <section class="intro ds-hero">
+        <p class="eyebrow ds-eyebrow">Bitcoin / Public-key exposure</p>
         <h1 id="headline">Exposure data unavailable</h1>
-        <p class="lede">
+        <p class="lede ds-lead">
           A record of bitcoin held behind public keys already visible on-chain,
           and how those balances change.
         </p>
-        <p class="notice">
+        <p class="notice ds-notice">
           No quantum computer can break these keys today. Exposure describes a
           potential future risk, not a current exploit.
         </p>
-        <p id="chain" class="muted">Chain and price context unavailable.</p>
+        <p id="chain" class="muted ds-muted">Chain and price context unavailable.</p>
+<div class="hero-stats"><span class="ds-pill-stat">Visible-key balance <strong data-summary="total_btc">Unavailable</strong></span><span class="ds-pill-stat">P2PK balance <strong data-summary="p2pk">Unavailable</strong></span></div>
       </section>
       <div id="dashboard" hidden>
-        <section class="split" aria-label="Exposure categories">
-          <article>
-            <p class="eyebrow">Exposed by design</p>
+        <section class="split ds-stats" aria-label="Exposure categories">
+          <article class="ds-stat">
             <h2 id="structural"></h2>
+            <p class="ds-stat__label">Exposed by design</p>
             <p>P2PK + Taproot outputs</p>
           </article>
-          <article>
-            <p class="eyebrow">Exposed by spending</p>
+          <article class="ds-stat">
             <h2 id="operational"></h2>
+            <p class="ds-stat__label">Exposed by spending</p>
             <p>Spent-from addresses that still hold coins</p>
           </article>
         </section>
-        <section>
-          <p class="eyebrow">The original public keys</p>
-          <h2 id="p2pk"></h2>
+        <section class="ds-section--dark key-band">
+          <p class="eyebrow ds-eyebrow">The original public keys</p>
+          <h2 id="p2pk" class="ds-mega"></h2>
           <p id="keys"></p>
-          <p id="usd" class="muted"></p>
+          <p id="usd" class="muted ds-muted"></p>
         </section>
         <section>
           <div class="section-title">
             <h2>Migration clock</h2>
             <span>Net P2PK balance changes</span>
           </div>
-          <div id="clocks" class="cards"></div>
-          <p id="extrapolation" class="notice"></p>
-          <p class="muted">
+          <div id="clocks" class="cards ds-stats"></div>
+          <p id="extrapolation" class="notice ds-notice"></p>
+          <p class="muted ds-muted">
             Net balance changes are not a count of coins moved to
             quantum-resistant custody. Taproot and operational balances can grow
             as new outputs are created.
@@ -84,7 +85,7 @@
         <section>
           <div class="section-title">
             <h2>Exposure over time</h2>
-            <div id="ranges" role="group" aria-label="Chart time range">
+            <div id="ranges" class="ds-toggle" role="group" aria-label="Chart time range">
               <button type="button" data-range="all" aria-pressed="true">
                 All</button
               ><button type="button" data-range="1826" aria-pressed="false">
@@ -99,8 +100,8 @@
           <p class="legend">
             <span>P2PK</span><span>Taproot</span><span>Operational</span>
           </p>
-          <div id="chart"><p>Chart data unavailable.</p></div>
-          <p class="muted">
+          <div id="chart" class="ds-chart"><p>Chart data unavailable.</p></div>
+          <p class="muted ds-muted">
             BTC balances · weekly samples plus latest observation ·
             <span id="chart-dates"></span>
           </p>
@@ -108,7 +109,7 @@
         <section>
           <h2>By script type</h2>
           <div class="table-wrap">
-            <table>
+            <table class="ds-table">
               <caption>
                 Non-overlapping exposed balances
               </caption>
@@ -147,6 +148,6 @@
         <p>We use PostHog for anonymous usage analytics.</p>
       </section>
     </main>
-    <footer>Quantumclock · Public data, explicit limits.</footer>
+    <footer class="ds-footer">Quantumclock · Public data, explicit limits. <a href="methodology.html">Sources & attribution</a> · Bitcoin Years / Bitview (CC BY 4.0) · mempool.space</footer>
   </body>
 </html>

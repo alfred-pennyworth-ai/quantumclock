@@ -68,6 +68,7 @@ test("local asset, link and data URLs remain relative", async () => {
     for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       assert.ok(!match[1].startsWith("/"), `${file}: ${match[1]}`);
       if (
+        !match[1].startsWith("#") &&
         !match[1].startsWith("https:") &&
         !match[1].startsWith("%%SITE_URL%%")
       )

@@ -22,21 +22,21 @@
       name="twitter:description"
       content="Sources, definitions and limits."
     />
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/ds.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/ds.js"></script>
+    <script defer src="assets/site-ui.js"></script>
     <script src="assets/analytics.js"></script>
     <link rel="canonical" href="%%SITE_URL%%methodology.html" />
   </head>
   <body>
-    <header>
-      <a class="brand" href="index.html">◷ Quantumclock</a>
-      <nav aria-label="Main">
-        <a href="index.html">Dashboard</a> <a href="p2pk.html">P2PK rotation</a>
-      </nav>
-    </header>
-    <main class="prose">
-      <p class="eyebrow">Definitions / provenance / limits</p>
-      <h1>What the clock measures</h1>
-      <p class="notice">
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">Exposure snapshot: <span id="data-freshness">Unavailable</span> · <a href="methodology.html">Sources & methodology</a></div>
+    <header class="ds-header"><div class="ds-container"><a class="brand" href="index.html">◷ Quantumclock</a><nav aria-label="Main"><a href="index.html">Dashboard</a><a href="p2pk.html">P2PK rotation</a><a href="methodology.html" aria-current="page">Methodology & sources ↗</a></nav></div></header>
+    <main id="main" class="ds-container prose">
+      <section class="ds-hero"><p class="eyebrow ds-eyebrow">Definitions / provenance / limits</p><h1>What the clock measures</h1><div class="hero-stats"><span class="ds-pill-stat">Visible-key balance <strong data-summary="total_btc">Unavailable</strong></span><span class="ds-pill-stat">P2PK balance <strong data-summary="p2pk">Unavailable</strong></span></div></section>
+      <p class="notice ds-notice">
         No quantum computer can break these keys today. A visible public key is
         a potential future vulnerability if sufficiently capable quantum
         computers become available; this site gives no date for that
@@ -256,6 +256,6 @@
       </p>
       <p>We use PostHog for anonymous usage analytics.</p>
     </main>
-    <footer>Quantumclock · <a href="index.html">Return to dashboard</a></footer>
+    <footer class="ds-footer">Quantumclock · Public data, explicit limits. <a href="methodology.html">Sources & attribution</a> · Bitcoin Years / Bitview (CC BY 4.0) · mempool.space</footer>
   </body>
 </html>

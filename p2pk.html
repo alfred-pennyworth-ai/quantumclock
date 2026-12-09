@@ -12,44 +12,45 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="%%SITE_URL%%p2pk.html" />
     <link rel="canonical" href="%%SITE_URL%%p2pk.html" />
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/ds.css" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/ds.js"></script>
+    <script defer src="assets/site-ui.js"></script>
     <script type="module" src="assets/p2pk.js"></script>
     <script src="assets/analytics.js"></script>
   </head>
   <body>
-    <header>
-      <a class="brand" href="index.html">◷ Quantumclock</a>
-      <nav aria-label="Main">
-        <a href="index.html">Dashboard</a>
-        <a href="methodology.html#p2pk">Methodology & sources ↗</a>
-      </nav>
-    </header>
-    <main>
-      <section class="intro">
-        <p class="eyebrow">The original public keys</p>
+    <a class="ds-skip" href="#main">Skip to content</a>
+    <div class="ds-topbar">Exposure snapshot: <span id="data-freshness">Unavailable</span> · <a href="methodology.html">Sources & methodology</a></div>
+    <header class="ds-header"><div class="ds-container"><a class="brand" href="index.html">◷ Quantumclock</a><nav aria-label="Main"><a href="index.html">Dashboard</a><a href="p2pk.html" aria-current="page">P2PK rotation</a><a href="methodology.html">Methodology & sources ↗</a><a href="methodology.html#p2pk">P2PK methodology ↗</a></nav></div></header>
+    <main id="main" class="ds-container">
+      <section class="intro ds-hero">
+        <p class="eyebrow ds-eyebrow">The original public keys</p>
         <h1>P2PK rotation</h1>
-        <p class="lede">
+        <p class="lede ds-lead">
           How the P2PK balance changes, and which P2PK inputs have actually been
           spent.
         </p>
-        <p class="notice">
+        <p class="notice ds-notice">
           Movements do not prove migration to quantum-resistant custody. No
           Satoshi or Patoshi attribution is made.
         </p>
+<div class="hero-stats"><span class="ds-pill-stat">Visible-key balance <strong data-summary="total_btc">Unavailable</strong></span><span class="ds-pill-stat">P2PK balance <strong data-summary="p2pk">Unavailable</strong></span></div>
       </section>
       <section>
         <h2>P2PK balance over time</h2>
         <p>Bitcoin Years · daily BTC balances · normally lagging 2–3 days.</p>
-        <div class="chart-ranges" role="group" aria-label="Balance date range">
+        <div class="chart-ranges ds-toggle" role="group" aria-label="Balance date range">
           <button type="button" data-balance-range="30" aria-pressed="false">30d</button>
           <button type="button" data-balance-range="90" aria-pressed="true">90d</button>
           <button type="button" data-balance-range="365" aria-pressed="false">1y</button>
           <button type="button" data-balance-range="all" aria-pressed="false">All</button>
         </div>
-        <div id="balance-chart">
+        <div id="balance-chart" class="ds-chart">
           <p>Unavailable — daily Bitcoin Years history could not be loaded.</p>
         </div>
-        <p id="trend-dates" class="muted"></p>
+        <p id="trend-dates" class="muted ds-muted"></p>
         <h2>NET P2PK balance change</h2>
         <p>
           Positive means net outflow: previous balance minus ending balance
@@ -64,7 +65,7 @@
         </select>
         <p id="net-status">Unavailable — daily history could not be loaded.</p>
         <div class="table-wrap">
-          <table>
+          <table class="ds-table">
             <caption>
               NET outflow from Bitcoin Years (BTC)
             </caption>
@@ -81,10 +82,10 @@
       </section>
       <section>
         <h2>On-chain gross outflow</h2>
-        <p id="coverage" class="notice">
+        <p id="coverage" class="notice ds-notice">
           Unavailable — no completed on-chain scan has been published.
         </p>
-        <p id="scan-freshness" class="muted"></p>
+        <p id="scan-freshness" class="muted ds-muted"></p>
         <p id="scan-counts">
           Unavailable — spend counts require completed scan coverage.
         </p>
@@ -95,12 +96,12 @@
           no coverage or lost history within the window. New
           P2PK outputs are not netted; amounts count P2PK prevout inputs only.
         </p>
-        <div id="outflow-cards" class="cards"></div>
+        <div id="outflow-cards" class="cards ds-stats"></div>
         <h3>Daily gross scanned outflow</h3>
         <p>Bars: gross BTC spent per UTC day (left axis). Line: cumulative gross BTC over the plotted coverage (right axis). Shaded bars mark a partial day.</p>
-        <div id="gross-chart"><p>Unavailable — no scan coverage.</p></div>
-        <p id="gross-dates" class="muted"></p>
-        <aside class="notice">
+        <div id="gross-chart" class="ds-chart"><p>Unavailable — no scan coverage.</p></div>
+        <p id="gross-dates" class="muted ds-muted"></p>
+        <aside class="notice ds-notice">
           <h3>Why gross scanned outflow ≠ Bitcoin Years net change</h3>
           <p id="window-comparison">Unavailable</p>
           <p>The windows differ: Bitcoin Years normally lags 2–3 days; the scan ends at the last scanned block. Gross counts every P2PK input spent. Net change measures the total P2PK balance, so new P2PK outputs offset spends. Daily snapshot timing and methodology can also differ.</p>
@@ -153,6 +154,6 @@
         </p>
       </section>
     </main>
-    <footer>Quantumclock · Public data, explicit limits.</footer>
+    <footer class="ds-footer">Quantumclock · Public data, explicit limits. <a href="methodology.html">Sources & attribution</a> · Bitcoin Years / Bitview (CC BY 4.0) · mempool.space</footer>
   </body>
 </html>

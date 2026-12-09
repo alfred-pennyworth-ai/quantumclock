@@ -81,10 +81,10 @@ if (c)
   $("scan-freshness").textContent =
     `Snapshot generated ${data.generated_at}. Endpoint: ${utc(c.to_time)}; scanner stops at tip minus 2 blocks. Retained feed rows begin ${utc(Math.max(c.from_time, data.retained_from_time || 0))}. Check these dates for freshness.`;
 for (const days of [7, 30, 90]) {
-  const card = el("article", undefined, "card"),
+  const card = el("article", undefined, "card ds-stat"),
     result = c ? windowSummary(data, days, c.to_time, { allowPartial: true }) : null;
   card.append(
-    el("p", `BTC moved out of P2PK · last ${days} days`),
+    el("p", `BTC moved out of P2PK · last ${days} days`, "ds-stat__label"),
     el(
       "strong",
       result ? btc(result.sats, 2) : `Unavailable — scan covers only ${coverage}`,
@@ -139,7 +139,7 @@ if (c) {
         article = el(
           "article",
           undefined,
-          s.sats >= 50e8 ? "spend large-move" : "spend",
+          s.sats >= 50e8 ? "spend large-move" : "spend ds-card",
         );
       article.append(
         txLink(s),

@@ -22,6 +22,7 @@ export function drawChart(container, rows, gross) {
   svg.setAttribute('aria-label', gross ? 'Daily gross outflow bars and cumulative outflow line, BTC' : 'P2PK balance, zoomed BTC axis');
   const add = (tag, attrs, text) => {
     const n = document.createElementNS(ns, tag);
+    if (tag === 'text') n.setAttribute('class', 'ds-axis');
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
     if (text !== undefined) n.textContent = text;
     svg.append(n); return n;
@@ -29,19 +30,19 @@ export function drawChart(container, rows, gross) {
   add('text', { x: 10, y: 18 }, gross ? 'Daily BTC' : 'Balance BTC');
   if (gross) add('text', { x: 850, y: 18 }, 'Cumulative BTC');
   for (const tick of axis.ticks) {
-    add('line', { x1: 140, x2: 840, y1: y(tick), y2: y(tick), class: 'chart-grid' });
+    add('line', { x1: 140, x2: 840, y1: y(tick), y2: y(tick), class: 'chart-grid ds-grid' });
     add('text', { x: 130, y: y(tick) + 4, 'text-anchor': 'end' }, axisLabel(tick));
   }
   if (gross) for (let i = 0; i <= 4; i++) add('text', { x: 850, y: 284 - i * 60 }, cumulativeLabel(cumulativeAxis.ticks[i]));
   for (const i of [...new Set([0, Math.floor((rows.length - 1) / 2), rows.length - 1])]) add('text', { x: x(i), y: 310, 'text-anchor': 'middle' }, rows[i].date);
   if (gross) rows.forEach((r, i) => {
-    add('rect', { x: x(i) - 300 / dateSlots, y: r.partial ? 40 : y(r.value), width: 600 / dateSlots, height: r.partial ? 240 : Math.max(0, 280 - y(r.value)), class: r.partial ? 'chart-partial-bg' : 'chart-bar' });
+    add('rect', { x: x(i) - 300 / dateSlots, y: r.partial ? 40 : y(r.value), width: 600 / dateSlots, height: r.partial ? 240 : Math.max(0, 280 - y(r.value)), class: r.partial ? 'chart-partial-bg' : 'chart-bar ds-series-7' });
     if (r.partial) {
-      add('rect', { x: x(i) - 300 / dateSlots, y: y(r.value), width: 600 / dateSlots, height: Math.max(0, 280 - y(r.value)), class: 'chart-bar' });
+      add('rect', { x: x(i) - 300 / dateSlots, y: y(r.value), width: 600 / dateSlots, height: Math.max(0, 280 - y(r.value)), class: 'chart-bar ds-series-7' });
       add('text', { x: x(i), y: 330, 'text-anchor': 'middle' }, 'partial day');
     }
   });
-  add('path', { d: rows.map((r, i) => `${i ? 'L' : 'M'}${x(i)},${gross ? 280 - r.cumulative / cumulativeMax * 240 : y(r.value)}`).join(' '), class: 'chart-line' });
+  add('path', { d: rows.map((r, i) => `${i ? 'L' : 'M'}${x(i)},${gross ? 280 - r.cumulative / cumulativeMax * 240 : y(r.value)}`).join(' '), class: 'chart-line ds-series-1' });
   const marker = add('line', { x1: x(0), x2: x(0), y1: 40, y2: 280, class: 'chart-cursor' });
   const tooltip = node('p'); tooltip.className = 'chart-tooltip';
   const live = node('p'); live.className = 'chart-live'; live.setAttribute('aria-live', 'polite');
@@ -95,6 +96,7 @@ export function renderGrossAndExplanation(daily, data, summary) {
   $('overlap-comparison').textContent = `Shared complete UTC days (${info.comparisons.length}): net outflow ${btc(info.sharedNet)}; gross scanned outflow ${btc(info.sharedGross)}. Gross outflow on scanned days after ${info.lastDate || 'the unavailable last Bitcoin Years date'}: ${btc(info.grossAfterLastNetDate)} (not yet in the Bitcoin Years series; includes partial scanned days).`;
   if (!info.comparisons.length) { $('daily-comparison').replaceChildren(); return; }
   const table = node('table'), head = node('thead'), tr = node('tr'), body = node('tbody');
+  table.className = 'ds-table';
   table.append(node('caption', 'Shared complete UTC days · BTC'));
   for (const label of ['Date (UTC)', 'Net outflow', 'Gross scanned outflow']) tr.append(node('th', label));
   head.append(tr); table.append(head, body);

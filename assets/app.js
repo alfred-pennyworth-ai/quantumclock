@@ -38,17 +38,19 @@ if (summary) {
     : "USD valuation unavailable.";
   for (const days of [30, 90, 365]) {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = "card ds-stat";
     const label = document.createElement("p");
+    label.className = "ds-stat__label";
     label.textContent = `${days}-day P2PK change`;
     const value = document.createElement("strong");
     value.textContent = delta(summary.changes.p2pk[days]);
     const rate = document.createElement("p");
+    rate.className = "ds-stat__note";
     rate.textContent =
       summary.p2pk_daily_change[days] == null
         ? "Daily average unavailable."
         : `${summary.p2pk_daily_change[days] > 0 ? "+" : ""}${number(summary.p2pk_daily_change[days], 2)} BTC / day on average`;
-    card.append(label, value, rate);
+    card.append(value, label, rate);
     $("clocks").append(card);
   }
   $("extrapolation").textContent =
@@ -94,17 +96,17 @@ function chart(range) {
   const paths = [1, 2, 3]
     .map(
       (column, i) =>
-        `<path d="${rows.map((r, j) => `${j ? "L" : "M"}${x(r).toFixed(1)},${y(r[column]).toFixed(1)}`).join(" ")}" fill="none" stroke="${["#cef083", "#7acde2", "#e7b58a"][i]}" stroke-width="2.5"/>`,
+        `<path d="${rows.map((r, j) => `${j ? "L" : "M"}${x(r).toFixed(1)},${y(r[column]).toFixed(1)}`).join(" ")}" fill="none" class="ds-series-${[1, 7, 5][i]}" stroke-width="2.5"/>`,
     )
     .join("");
   const grid = [0, 0.25, 0.5, 0.75, 1]
     .map(
       (f) =>
-        `<line x1="80" x2="980" y1="${y(max * f)}" y2="${y(max * f)}" stroke="#35484b"/><text x="70" y="${y(max * f) + 4}" text-anchor="end">${((max * f) / 1e6).toFixed(1)}M</text>`,
+        `<line x1="80" x2="980" y1="${y(max * f)}" y2="${y(max * f)}" class="ds-grid"/><text class="ds-axis" x="70" y="${y(max * f) + 4}" text-anchor="end">${((max * f) / 1e6).toFixed(1)}M</text>`,
     )
     .join("");
   $("chart").innerHTML =
-    `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Exposed bitcoin balances over time</title><desc id="chart-description">P2PK in green, Taproot in blue, operational in orange. ${rows[0][0]} to ${rows.at(-1)[0]}. Vertical scale in millions of BTC. Exact latest values are in the script table.</desc>${grid}${paths}<text x="80" y="350">${rows[0][0]}</text><text x="980" y="350" text-anchor="end">${rows.at(-1)[0]}</text></svg>`;
+    `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Exposed bitcoin balances over time</title><desc id="chart-description">P2PK in green, Taproot in blue, operational in orange. ${rows[0][0]} to ${rows.at(-1)[0]}. Vertical scale in millions of BTC. Exact latest values are in the script table.</desc>${grid}${paths}<text class="ds-axis" x="80" y="350">${rows[0][0]}</text><text class="ds-axis" x="980" y="350" text-anchor="end">${rows.at(-1)[0]}</text></svg>`;
   $("chart-dates").textContent = `${rows[0][0]} to ${rows.at(-1)[0]}`;
   return true;
 }
