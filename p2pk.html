@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>P2PK rotation — Quantumclock</title>
+    <meta
+      name="description"
+      content="Daily P2PK net balance changes and verified on-chain P2PK spends with explicit scan coverage."
+    />
+    <meta property="og:title" content="P2PK rotation — Quantumclock" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%%SITE_URL%%p2pk.html" />
+    <link rel="canonical" href="%%SITE_URL%%p2pk.html" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script type="module" src="assets/p2pk.js"></script>
+    <script src="assets/analytics.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">◷ Quantumclock</a>
+      <nav aria-label="Main">
+        <a href="index.html">Dashboard</a>
+        <a href="methodology.html#p2pk">Methodology & sources ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">The original public keys</p>
+        <h1>P2PK rotation</h1>
+        <p class="lede">
+          How the P2PK balance changes, and which P2PK inputs have actually been
+          spent.
+        </p>
+        <p class="notice">
+          Movements do not prove migration to quantum-resistant custody. No
+          Satoshi or Patoshi attribution is made.
+        </p>
+      </section>
+      <section>
+        <h2>P2PK balance over time</h2>
+        <p>Bitcoin Years · daily BTC balances · normally lagging 2–3 days.</p>
+        <div id="balance-chart">
+          <p>Unavailable — daily Bitcoin Years history could not be loaded.</p>
+        </div>
+        <p id="trend-dates" class="muted"></p>
+        <h2>NET P2PK balance change</h2>
+        <p>
+          Positive means net outflow: previous balance minus ending balance
+          (outflows minus any new P2PK outputs). Negative means net growth. This
+          differs from the gross input amounts below.
+        </p>
+        <label for="net-period">Period</label>
+        <select id="net-period">
+          <option value="day">Daily · latest 90 days</option>
+          <option value="week">ISO weeks · latest 52 weeks</option>
+          <option value="month">Calendar months · latest 24 months</option>
+        </select>
+        <p id="net-status">Unavailable — daily history could not be loaded.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>
+              NET outflow from Bitcoin Years (BTC)
+            </caption>
+            <thead>
+              <tr>
+                <th>Period (UTC)</th>
+                <th>Net outflow BTC</th>
+                <th>Observed days</th>
+              </tr>
+            </thead>
+            <tbody id="net-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2>On-chain gross outflow</h2>
+        <p id="coverage" class="notice">
+          Unavailable — no completed on-chain scan has been published.
+        </p>
+        <p id="scan-freshness" class="muted"></p>
+        <p id="scan-counts">
+          Unavailable — spend counts require completed scan coverage.
+        </p>
+        <p>
+          7 / 30 / 90-day windows end at the last scanned block’s UTC timestamp,
+          not the current wall clock. Only fully covered windows are shown. New
+          P2PK outputs are not netted; amounts count P2PK prevout inputs only.
+        </p>
+        <div id="outflow-cards" class="cards"></div>
+        <h2>10 largest moves in retained scan history</h2>
+        <div id="largest"><p>Unavailable — no completed scan.</p></div>
+        <h2>Recent P2PK spends</h2>
+        <p>
+          Newest blocks first. Rows at or above 50 BTC are highlighted. Output
+          types describe the entire spending transaction; they do not trace
+          particular inputs to outputs or identify change.
+        </p>
+        <div id="spend-feed"><p>Unavailable — no completed scan.</p></div>
+        <button id="show-more" type="button" hidden>
+          Show more (up to 200 transactions)
+        </button>
+      </section>
+      <section id="sources">
+        <h2>Sources & attribution</h2>
+        <p>
+          <a href="https://bitcoinyears.com/quantum/"
+            >Bitcoin Years, from Bitview data</a
+          >
+          ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+          <a href="https://doi.org/10.5281/zenodo.24952817">Dataset DOI</a>.
+          Daily net change and aggregation are our modifications.
+        </p>
+        <p id="trend-source">
+          Unavailable — source fetch date could not be loaded.
+        </p>
+        <p>
+          <a href="https://mempool.space/docs/api">mempool.space Esplora API</a>
+          and
+          <a href="https://github.com/Blockstream/esplora/blob/master/API.md"
+            >Blockstream Esplora API</a
+          >
+          provide raw blocks, candidate transactions, prevouts and funding
+          metadata. These are independent of the Bitcoin Years licence.
+        </p>
+        <p>
+          <a href="methodology.html#p2pk"
+            >Read candidate verification, coin age, mining year, coverage and
+            limitations.</a
+          >
+          We use PostHog for anonymous usage analytics.
+        </p>
+      </section>
+    </main>
+    <footer>Quantumclock · Public data, explicit limits.</footer>
+  </body>
+</html>

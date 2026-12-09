@@ -9,6 +9,7 @@ async function save(path, value) {
 }
 await mkdir("data", { recursive: true });
 await rm("data/series.json", { force: true });
+await rm("data/p2pk-daily.json", { force: true });
 let csv;
 try {
   csv = await fetchText(SOURCE);
@@ -46,6 +47,10 @@ if (csv !== undefined) {
       frequency: "weekly plus latest",
       rows: series,
     });
+    await save(
+      "data/p2pk-daily.json",
+      rows.map((r) => [r.date, r.p2pk_exposed_btc]),
+    );
     await save("data/summary.json", summary);
     console.log(
       `Bitcoin Years OK: ${rows.length} daily records; ${series.length} chart records; latest ${summary.date}`,

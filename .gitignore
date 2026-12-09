@@ -1,3 +1,6 @@
 # Generated each run; never committed
 data/series.json
 _site/
+
+.cache/
+data/p2pk-daily.json

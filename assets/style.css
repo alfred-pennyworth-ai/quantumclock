@@ -205,3 +205,45 @@ footer {
     padding: 25px 0;
   }
 }
+
+/* P2PK rotation */
+.spend {
+  padding: 1.2rem;
+  margin: 1rem 0;
+  border: 1px solid var(--line, #35484b);
+  border-radius: 0.5rem;
+}
+.large-move {
+  border-color: #cef083;
+  background: #cef0830c;
+}
+.txid {
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}
+#balance-chart svg {
+  width: 100%;
+  height: auto;
+  fill: #c5d1cb;
+  font-size: 15px;
+}
+select {
+  background: #18292b;
+  color: #e4eee5;
+  padding: 0.6rem;
+  max-width: 100%;
+}
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .spend {
+    padding: 0.8rem;
+  }
+}

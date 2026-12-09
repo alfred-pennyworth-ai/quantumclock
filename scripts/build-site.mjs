@@ -18,14 +18,23 @@ if (!url.pathname.endsWith("/")) url.pathname += "/";
 const siteURL = url.href;
 await rm(outputDir, { recursive: true, force: true });
 await mkdir(`${outputDir}/data`, { recursive: true });
-for (const file of ["index.html", "methodology.html", "404.html"]) {
+for (const file of [
+  "index.html",
+  "methodology.html",
+  "p2pk.html",
+  "404.html",
+]) {
   const html = await readFile(file, "utf8");
   const escaped = siteURL.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
-  await writeFile(`${outputDir}/${file}`, html.replaceAll("%%SITE_URL%%", escaped));
+  await writeFile(
+    `${outputDir}/${file}`,
+    html.replaceAll("%%SITE_URL%%", escaped),
+  );
 }
 await cp("assets", `${outputDir}/assets`, { recursive: true });
 for (const file of await readdir("data")) {
-  if (file.endsWith(".json")) await cp(`data/${file}`, `${outputDir}/data/${file}`);
+  if (file.endsWith(".json"))
+    await cp(`data/${file}`, `${outputDir}/data/${file}`);
 }
 try {
   await cp("CNAME", `${outputDir}/CNAME`);
