@@ -53,3 +53,42 @@ test("chart handles zero balances, unavailable ranges and blocked analytics", as
     vm.runInNewContext(analytics, { document: {}, window: {} }),
   );
 });
+
+test("summary renders null percentages and null, negative and positive daily changes", async () => {
+  const element = () => ({
+    textContent: "",
+    children: [],
+    append(...children) { this.children.push(...children); },
+    addEventListener() {},
+  });
+  const nodes = new Map();
+  const node = (id) => {
+    if (!nodes.has(id)) nodes.set(id, element());
+    return nodes.get(id);
+  };
+  const summary = {
+    total_btc: 100, share_pct: null, date: "2026-12-01",
+    structural_btc: 100, operational_btc: 0,
+    types: { p2pk: { btc: 100, addresses: 1, share_pct: null } },
+    changes: { p2pk: { 30: null, 90: -180, 365: 730 } },
+    p2pk_daily_change: { 30: null, 90: -2, 365: 2 },
+    p2pk_zero_years: null,
+    source: { last_date: "2026-12-01", fetched_at: "2026-12-04" },
+  };
+  const app = await readFile("assets/app.js", "utf8");
+  await vm.runInNewContext(`(async () => {${app}\n})()`, {
+    document: { getElementById: node, createElement: element },
+    Intl,
+    fetch: async (url) => ({
+      ok: true,
+      json: async () => url === "data/summary.json" ? summary : null,
+    }),
+  });
+  assert.match(node("headline").textContent, /\(Unavailable of supply\)/);
+  assert.equal(node("types").children[0].children[2].textContent, "Unavailable");
+  assert.deepEqual(node("clocks").children.map((card) => card.children[2].textContent), [
+    "Daily average unavailable.",
+    "-2 BTC / day on average",
+    "+2 BTC / day on average",
+  ]);
+});

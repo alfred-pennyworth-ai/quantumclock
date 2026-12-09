@@ -5,6 +5,7 @@ const number = (n, digits = 0) =>
     : new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(
         n,
       );
+const percent = (n) => n == null ? "Unavailable" : `${number(n, 3)}%`;
 const delta = (n) =>
   n == null ? "Unavailable" : `${n > 0 ? "+" : ""}${number(n)} BTC`;
 async function load(name) {
@@ -25,7 +26,7 @@ if (chain)
 if (summary) {
   $("dashboard").hidden = false;
   $("headline").textContent =
-    `${number(summary.total_btc)} BTC (${number(summary.share_pct, 3)}% of supply) behind a visible public key, as of ${summary.date}`;
+    `${number(summary.total_btc)} BTC (${percent(summary.share_pct)} of supply) behind a visible public key, as of ${summary.date}`;
   $("structural").textContent = `${number(summary.structural_btc)} BTC`;
   $("operational").textContent = `${number(summary.operational_btc)} BTC`;
   $("p2pk").textContent =
@@ -59,7 +60,7 @@ if (summary) {
     [
       type.toUpperCase(),
       number(data.btc),
-      `${number(data.share_pct, 3)}%`,
+      percent(data.share_pct),
       number(data.addresses),
       delta(summary.changes[type]?.[365]),
     ].forEach((value, i) => {

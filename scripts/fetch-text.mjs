@@ -22,6 +22,7 @@ export async function fetchText(
     }
     if (response.status !== 429 && response.status < 500)
       throw new Error(`HTTP ${response.status}`);
+    await response.body?.cancel();
     if (attempt === 2)
       throw new Error(`HTTP ${response.status}; request retries exhausted`);
     const retry = response.headers.get("retry-after");

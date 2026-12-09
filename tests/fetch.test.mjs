@@ -69,3 +69,23 @@ test("network errors retry with bounded exponential backoff", async () => {
   await assert.rejects(fetchText("https://example.org", h.options), /offline/);
   assert.deepEqual(h.delays, [1000, 2000]);
 });
+
+test("retryable response bodies are canceled before backoff and the next request", async () => {
+  for (const status of [429, 503]) {
+    const events = [];
+    let calls = 0;
+    const result = await fetchText("https://example.org", {
+      fetchImpl: async () => {
+        events.push("fetch");
+        if (calls++) return new Response("ok");
+        return {
+          ok: false, status, headers: new Headers(),
+          body: { cancel: async () => { events.push("cancel"); } },
+        };
+      },
+      sleep: async () => { events.push("sleep"); },
+    });
+    assert.equal(result, "ok");
+    assert.deepEqual(events, ["fetch", "cancel", "sleep", "fetch"]);
+  }
+});
