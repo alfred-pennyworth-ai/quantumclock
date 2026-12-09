@@ -247,3 +247,23 @@ nav {
     padding: 0.8rem;
   }
 }
+
+.chart-ranges { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+.chart-ranges [aria-pressed="true"] { background: #cef083; color: #111; }
+#balance-chart svg, #gross-chart svg { width: 100%; height: auto; min-height: 180px; }
+.chart-grid { stroke: currentColor; opacity: .16; }
+.chart-line { fill: none; stroke: #cef083; stroke-width: 2; }
+.chart-bar { fill: #79b9da; }
+.chart-partial-bg { fill: #79b9da; opacity: .16; }
+.chart-cursor { stroke: currentColor; stroke-dasharray: 3 4; opacity: .6; pointer-events: none; }
+.chart-tooltip { font-variant-numeric: tabular-nums; min-height: 3em; }
+svg [tabindex]:focus { outline: 2px solid #cef083; }
+@media (prefers-reduced-motion: reduce) {
+  #balance-chart *, #gross-chart * { animation: none; transition: none; }
+}
+#balance-chart, #gross-chart { overflow-x: auto; }
+@media (max-width: 650px) {
+  #balance-chart svg, #gross-chart svg { min-width: 640px; }
+}
+
+.chart-live { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

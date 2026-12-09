@@ -40,6 +40,12 @@
       <section>
         <h2>P2PK balance over time</h2>
         <p>Bitcoin Years · daily BTC balances · normally lagging 2–3 days.</p>
+        <div class="chart-ranges" role="group" aria-label="Balance date range">
+          <button type="button" data-balance-range="30" aria-pressed="false">30d</button>
+          <button type="button" data-balance-range="90" aria-pressed="true">90d</button>
+          <button type="button" data-balance-range="365" aria-pressed="false">1y</button>
+          <button type="button" data-balance-range="all" aria-pressed="false">All</button>
+        </div>
         <div id="balance-chart">
           <p>Unavailable — daily Bitcoin Years history could not be loaded.</p>
         </div>
@@ -84,10 +90,24 @@
         </p>
         <p>
           7 / 30 / 90-day windows end at the last scanned block’s UTC timestamp,
-          not the current wall clock. Only fully covered windows are shown. New
+          not the current wall clock. Full windows show exact totals; longer windows
+          show exact sums over the scanned range, labeled partial. Unavailable means
+          no coverage or lost history within the window. New
           P2PK outputs are not netted; amounts count P2PK prevout inputs only.
         </p>
         <div id="outflow-cards" class="cards"></div>
+        <h3>Daily gross scanned outflow</h3>
+        <p>Bars: gross BTC spent per UTC day (left axis). Line: cumulative gross BTC over the plotted coverage (right axis). Shaded bars mark a partial day.</p>
+        <div id="gross-chart"><p>Unavailable — no scan coverage.</p></div>
+        <p id="gross-dates" class="muted"></p>
+        <aside class="notice">
+          <h3>Why gross scanned outflow ≠ Bitcoin Years net change</h3>
+          <p id="window-comparison">Unavailable</p>
+          <p>The windows differ: Bitcoin Years normally lags 2–3 days; the scan ends at the last scanned block. Gross counts every P2PK input spent. Net change measures the total P2PK balance, so new P2PK outputs offset spends. Daily snapshot timing and methodology can also differ.</p>
+          <p>Comparison on shared complete UTC days (net outflow on day D uses balance(D−1) minus balance(D)). Snapshot timing may differ; these figures need not match.</p>
+          <p id="overlap-comparison">Unavailable</p>
+          <div id="daily-comparison" class="table-wrap">Unavailable</div>
+        </aside>
         <h2>10 largest moves in retained scan history</h2>
         <div id="largest"><p>Unavailable — no completed scan.</p></div>
         <h2>Recent P2PK spends</h2>

@@ -16,7 +16,7 @@ import {
   BudgetError,
   createClient,
 } from "../scripts/p2pk-lib.mjs";
-import { windowSummary, netChanges } from "../assets/p2pk-model.mjs";
+import { windowSummary, netChanges, filterRange, coveredDays } from "../assets/p2pk-model.mjs";
 import { scan, options } from "../scripts/p2pk-scan.mjs";
 const sig = Buffer.from("300602010102010101", "hex");
 const push = (b) => Buffer.concat([Buffer.from([b.length]), b]);
@@ -363,14 +363,18 @@ async function render(data, daily = null) {
       return nodes.get(id);
     };
   const source = (await readFile("assets/p2pk.js", "utf8")).replace(
-    /^import[^\n]+\n/,
+    /^import[^\n]+\n/gm,
     "",
   );
   await vm.runInNewContext(`(async()=>{${source}\n})()`, {
-    document: { getElementById: node, createElement: element },
+    document: { getElementById: node, createElement: element, querySelectorAll: () => [] },
     Intl,
     windowSummary,
     netChanges,
+    filterRange,
+    coveredDays,
+    drawChart: (container, rows) => { container.innerHTML = JSON.stringify(rows); },
+    renderGrossAndExplanation: () => {},
     fetch: async (url) => ({
       ok: true,
       json: async () =>

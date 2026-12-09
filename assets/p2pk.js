@@ -1,11 +1,12 @@
-import { windowSummary, netChanges } from "./p2pk-model.mjs";
+import { drawChart, renderGrossAndExplanation } from "./p2pk-charts.mjs";
+import { windowSummary, netChanges, filterRange, coveredDays } from "./p2pk-model.mjs";
 const $ = (id) => document.getElementById(id);
 const fmt = (n, d = 8) =>
   n == null
     ? "Unavailable"
     : new Intl.NumberFormat("en-US", { maximumFractionDigits: d }).format(n);
 const typeName = (t) => t.replace(/^v[01]_/, "").toUpperCase();
-const btc = (n) => `${fmt(n / 1e8)} BTC`;
+const btc = (n, digits = 8) => `${fmt(n / 1e8, digits)} BTC`;
 const utc = (n) =>
   new Date(n * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
 const el = (tag, text, className) => {
@@ -30,23 +31,20 @@ if (summary?.source)
   $("trend-source").textContent =
     `Figure date: ${summary.source.last_date}; fetched ${summary.source.fetched_at}. Source normally lags 2–3 days.`;
 if (daily?.length > 1) {
-  const rows = daily.filter(
-    (r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && Number.isFinite(r[1]),
-  );
+  const rows = filterRange(daily, "all");
   if (rows.length > 1) {
-    const max = Math.max(...rows.map((r) => r[1])) || 1,
-      start = Date.parse(rows[0][0]),
-      end = Date.parse(rows.at(-1)[0]);
-    const path = rows
-      .map(
-        (r, i) =>
-          `${i ? "L" : "M"}${(80 + ((Date.parse(r[0]) - start) / (end - start || 1)) * 900).toFixed(1)},${(300 - (r[1] / max) * 270).toFixed(1)}`,
-      )
-      .join(" ");
-    $("balance-chart").innerHTML =
-      `<svg viewBox="0 0 1000 350" role="img" aria-label="P2PK balance over time, BTC"><text x="10" y="25">${fmt(max, 0)} BTC</text><text x="10" y="300">0 BTC</text><path d="${path}" fill="none" stroke="#cef083" stroke-width="2"/></svg>`;
-    $("trend-dates").textContent =
-      `${rows[0][0]}–${rows.at(-1)[0]} · daily observations · BTC`;
+    const renderBalance = (range = 90) => {
+      const selected = filterRange(rows, range);
+      drawChart($("balance-chart"), selected.map(([date, value]) => ({ date, value })), false);
+      $("trend-dates").textContent = `${selected[0][0]}–${selected.at(-1)[0]} · daily observations · BTC · zoomed balance axis`;
+    };
+    for (const button of document.querySelectorAll("[data-balance-range]")) {
+      button.addEventListener("click", () => {
+        for (const other of document.querySelectorAll("[data-balance-range]")) other.setAttribute("aria-pressed", String(other === button));
+        renderBalance(button.dataset.balanceRange);
+      });
+    }
+    renderBalance();
     const renderNet = () => {
       $("net-rows").replaceChildren();
       const period = $("net-period").value;
@@ -71,6 +69,7 @@ if (daily?.length > 1) {
     renderNet();
   }
 }
+renderGrossAndExplanation(daily, data, summary);
 const c = data?.coverage;
 const coverage = c
   ? `${utc(c.from_time)}–${utc(c.to_time)}`
@@ -88,11 +87,11 @@ for (const days of [7, 30, 90]) {
     el("p", `BTC moved out of P2PK · last ${days} days`),
     el(
       "strong",
-      result ? btc(result.sats) : `Unavailable — scan covers only ${coverage}`,
+      result ? btc(result.sats, 2) : `Unavailable — scan covers only ${coverage}`,
     ),
   );
   if (result?.partial)
-    card.append(el("p", `Partial — only ${result.covered_days.toFixed(1)} of ${days} days scanned (since ${utc(result.covered_from_time)}); more history is being backfilled`));
+    card.append(el("p", `Partial — only ${coveredDays(result.covered_days)} of ${days} days scanned (since ${utc(result.covered_from_time)}); more history is being backfilled`));
   if (result)
     card.append(
       el(
